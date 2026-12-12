@@ -1,8 +1,8 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, MessageCircle } from 'lucide-react';
 import { SafeImage } from '../components/SafeImage.tsx';
-import { PRODUCT_METADATA } from '../config/entityConfig.ts';
+import { CENTRAL_REQUEST_EMAIL, PRODUCT_METADATA } from '../config/entityConfig.ts';
 import type { ExchangeProduct, WebsiteContentPayload } from '../types/cms.ts';
 
 interface HomePageProps {
@@ -339,19 +339,35 @@ export const HomePage: React.FC<HomePageProps> = ({ data, onNavigate }) => {
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <div className="p-6 sm:p-7 space-y-3 flex-1">
-                  <p className="text-xs font-mono font-semibold tracking-[0.18em] text-[#037EF3]">
-                    {vp.Product}
-                  </p>
-                  <h3 className="font-serif text-2xl font-medium text-white">
-                    {vp.VP_Name}
-                  </h3>
-                  <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#E0A32E] leading-relaxed">
-                    {vp.Position}
-                  </p>
-                  <p className="text-sm text-stone-300 leading-relaxed pt-1">
-                    {vp.Introduction}
-                  </p>
+                <div className="p-6 sm:p-7 flex flex-col flex-1">
+                  <div className="space-y-3 flex-1">
+                    <p className="text-xs font-mono font-semibold tracking-[0.18em] text-[#037EF3]">
+                      {vp.Product}
+                    </p>
+                    <h3 className="font-serif text-2xl font-medium text-white">
+                      {vp.VP_Name}
+                    </h3>
+                    <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#E0A32E] leading-relaxed">
+                      {vp.Position}
+                    </p>
+                    <p className="text-sm text-stone-300 leading-relaxed pt-1">
+                      {vp.Introduction}
+                    </p>
+                  </div>
+                  <div className="pt-5 mt-5 border-t border-white/10">
+                    <a
+                      href={
+                        vp.resolvedWhatsAppUrl ||
+                        `mailto:${vp.VP_Email || CENTRAL_REQUEST_EMAIL}`
+                      }
+                      target={vp.resolvedWhatsAppUrl ? '_blank' : undefined}
+                      rel={vp.resolvedWhatsAppUrl ? 'noopener noreferrer' : undefined}
+                      className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-white/10 hover:bg-[#25D366] hover:text-[#0B1528] border border-white/15 hover:border-[#25D366] rounded-full transition-colors whitespace-nowrap"
+                    >
+                      <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Contact us</span>
+                    </a>
+                  </div>
                 </div>
               </article>
             ))}

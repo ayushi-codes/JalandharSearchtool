@@ -20,6 +20,8 @@ export interface LeadershipVP {
   Display_Order: number;
   Active: boolean;
   VP_Email?: string;
+  VP_WhatsApp?: string;
+  resolvedWhatsAppUrl?: string;
 }
 
 export interface AccommodationPhotoItem {

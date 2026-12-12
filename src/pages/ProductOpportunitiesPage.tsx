@@ -309,7 +309,7 @@ export const ProductOpportunitiesPage: React.FC<ProductOpportunitiesPageProps> =
         <div className="bg-white border border-stone-200/90 rounded-2xl p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5 shadow-xs">
           <div className={isProject ? 'lg:col-span-5 relative' : 'sm:col-span-2 lg:col-span-7 relative'}>
             <label htmlFor="product-opp-search" className="sr-only">
-              Search by name, {requestNoun}, or hosting entity
+              Search by name or {requestNoun}
             </label>
             <Search
               className="w-4 h-4 text-stone-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
@@ -320,7 +320,7 @@ export const ProductOpportunitiesPage: React.FC<ProductOpportunitiesPageProps> =
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={`Search by name, ${requestNoun}, or host entity...`}
+              placeholder={`Search by name or ${requestNoun}...`}
               className="w-full pl-11 pr-4 py-2.5 text-sm bg-[#FAF9F6] border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#037EF3] focus:bg-white transition-colors"
             />
           </div>

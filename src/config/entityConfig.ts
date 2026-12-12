@@ -134,6 +134,7 @@ export const GOOGLE_SHEET_TABS = [
       'Display_Order',
       'Active',
       'VP_Email',
+      'VP_WhatsApp',
     ],
   },
   {

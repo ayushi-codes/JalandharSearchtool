@@ -157,6 +157,30 @@ function parseSdgs(raw: string): string[] {
     .filter(Boolean);
 }
 
+function resolveWhatsAppUrl(raw: string, vpName: string, product: string): string {
+  const trimmed = raw.trim();
+  if (!trimmed) return '';
+
+  // Allow direct wa.me or api.whatsapp.com URLs pasted into the Sheet
+  if (/^https?:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(trimmed)) {
+    return trimmed;
+  }
+
+  // Extract digits from phone number (e.g. "+91 98765 43210" or "9876543210")
+  let digits = trimmed.replace(/\D/g, '');
+  if (digits.length === 10) {
+    // Default to India country code for 10-digit local numbers
+    digits = `91${digits}`;
+  } else if (digits.length === 11 && digits.startsWith('0')) {
+    digits = `91${digits.slice(1)}`;
+  }
+
+  if (digits.length < 10 || digits.length > 15) return '';
+
+  const greeting = `Hi ${vpName || 'there'}, I'd like to connect regarding ${product || 'exchange opportunities'} at AIESEC in Jalandhar.`;
+  return `https://wa.me/${digits}?text=${encodeURIComponent(greeting)}`;
+}
+
 async function fetchPublicSheetTabCsv(spreadsheetId: string, tabName: string): Promise<string[][]> {
   const url = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(
     spreadsheetId
@@ -261,18 +285,40 @@ function buildPayloadFromRawTables(params: {
 
   // 2. LEADERSHIP
   const leadership: LeadershipVP[] = rawLeadership
-    .map((r, idx) => ({
-      VP_ID: r.vp_id || `VP_${idx + 1}`,
-      VP_Name: r.vp_name || '',
-      Position: r.position || '',
-      Product: r.product ? normalizeLeadershipProduct(r.product) : 'iGV',
-      Photograph_URL: r.photograph_url || '',
-      resolvedPhotoUrl: resolveMediaUrl(r.photograph_url || '', mediaMap),
-      Introduction: r.introduction || '',
-      Display_Order: parseOrder(r.display_order, idx + 1),
-      Active: parseBoolean(r.active, true),
-      VP_Email: r.vp_email || r.email || '',
-    }))
+    .map((r, idx) => {
+      const vpName = r.vp_name || '';
+      const product = r.product ? normalizeLeadershipProduct(r.product) : 'iGV';
+      const whatsappRaw =
+        r.vp_whatsapp ||
+        r.vp_whatsappnumber ||
+        r.whatsapp_number ||
+        r.whatsappnumber ||
+        r.whatsapp ||
+        r.vp_phonenumber ||
+        r.vp_phone_number ||
+        r.vp_phone ||
+        r.phonenumber ||
+        r.phone_number ||
+        r.phone ||
+        r.vp_contact ||
+        r.contact_number ||
+        r.mobile ||
+        '';
+      return {
+        VP_ID: r.vp_id || `VP_${idx + 1}`,
+        VP_Name: vpName,
+        Position: r.position || '',
+        Product: product,
+        Photograph_URL: r.photograph_url || '',
+        resolvedPhotoUrl: resolveMediaUrl(r.photograph_url || '', mediaMap),
+        Introduction: r.introduction || '',
+        Display_Order: parseOrder(r.display_order, idx + 1),
+        Active: parseBoolean(r.active, true),
+        VP_Email: r.vp_email || r.email || '',
+        VP_WhatsApp: whatsappRaw,
+        resolvedWhatsAppUrl: resolveWhatsAppUrl(whatsappRaw, vpName, product),
+      };
+    })
     .filter((vp) => vp.Active && vp.VP_Name)
     .sort((a, b) => a.Display_Order - b.Display_Order);
 
