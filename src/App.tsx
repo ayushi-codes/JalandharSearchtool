@@ -38,10 +38,11 @@ function WebsiteShell() {
 
   const cleanPath = pathname.replace(/\/+$/, '') || '/';
   const hasDarkHero =
-    cleanPath === '/' ||
-    cleanPath === '/igv' ||
-    cleanPath === '/igta' ||
-    cleanPath === '/igte';
+    Boolean(data) &&
+    (cleanPath === '/' ||
+      cleanPath === '/igv' ||
+      cleanPath === '/igta' ||
+      cleanPath === '/igte');
 
   const renderPage = () => {
     if (loading && !data) {
