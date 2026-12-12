@@ -1,0 +1,6 @@
+{
+  "name": "AIESEC in Jalandhar",
+  "description": "Global Opportunity & International Relations website for AIESEC in Jalandhar — introducing Punjab, our leadership, exchange opportunities (iGV, iGTA, iGTE), and stories beyond borders.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
